@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Daily Planner</title>
+    <title>Budget Splitter</title>
     <style>
       :root {
         color-scheme: light;
@@ -16,152 +16,159 @@
       body {
         margin: 0;
         min-height: 100vh;
-        font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
-        background:
-          radial-gradient(circle at top left, rgba(255, 196, 138, 0.35), transparent 24%),
-          radial-gradient(circle at right, rgba(87, 155, 255, 0.22), transparent 24%),
-          linear-gradient(180deg, #fbf2e8 0%, #edf4ff 100%);
-        color: #203040;
         display: grid;
         place-items: center;
         padding: 1rem;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #192534;
+        background:
+          radial-gradient(circle at top left, rgba(255, 210, 160, 0.34), transparent 22%),
+          radial-gradient(circle at 85% 15%, rgba(70, 150, 215, 0.22), transparent 24%),
+          linear-gradient(180deg, #fbf1e8 0%, #edf5ff 100%);
       }
 
       .app {
-        width: min(92vw, 980px);
+        width: min(920px, 100%);
         display: grid;
         gap: 1rem;
       }
 
       .hero,
       .panel,
-      .task-item {
+      .summary-card,
+      .member-card {
+        border: 1px solid rgba(25, 37, 52, 0.08);
         border-radius: 28px;
-        border: 1px solid rgba(32, 48, 64, 0.08);
         background: rgba(255, 255, 255, 0.82);
         backdrop-filter: blur(14px);
-        box-shadow: 0 24px 54px rgba(49, 72, 96, 0.12);
+        box-shadow: 0 24px 60px rgba(32, 49, 72, 0.12);
       }
 
-      .hero {
-        padding: 1.75rem;
+      .hero,
+      .panel,
+      .summary-card,
+      .member-card {
+        padding: 1.5rem;
       }
 
       .eyebrow {
         margin: 0 0 0.6rem;
         text-transform: uppercase;
         letter-spacing: 0.16em;
-        font-size: 0.75rem;
+        font-size: 0.74rem;
         font-weight: 700;
-        color: #cd6e3f;
+        color: #c9683b;
       }
 
       h1,
-      h2 {
-        margin: 0;
-        line-height: 1;
+      h2,
+      h3,
+      p {
+        margin-top: 0;
       }
 
       h1 {
-        font-size: clamp(2.6rem, 6vw, 4.6rem);
+        margin-bottom: 0.8rem;
+        line-height: 0.98;
+        font-size: clamp(2.8rem, 6vw, 4.8rem);
         max-width: 10ch;
       }
 
-      p {
-        color: #5e6f80;
+      .hero p:last-child,
+      .panel-copy,
+      .member-card p,
+      .summary-card span,
+      .field-note {
+        color: #617184;
       }
 
-      .hero-copy {
-        max-width: 60ch;
-      }
-
-      .stats {
-        margin-top: 1.25rem;
+      .hero-grid,
+      .workspace,
+      .summary-grid,
+      .member-grid,
+      .field-row {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.9rem;
-      }
-
-      .stat {
-        border-radius: 22px;
-        padding: 1rem;
-        background: rgba(32, 48, 64, 0.05);
-      }
-
-      .stat strong,
-      .stat span {
-        display: block;
-      }
-
-      .stat strong {
-        font-size: 1.5rem;
-      }
-
-      .layout {
-        display: grid;
-        grid-template-columns: 0.95fr 1.05fr;
         gap: 1rem;
       }
 
-      .panel {
-        padding: 1.4rem;
+      .hero-grid {
+        grid-template-columns: 1.2fr 0.8fr;
       }
 
-      .panel-top {
+      .summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-self: end;
+      }
+
+      .summary-card strong,
+      .summary-card span {
+        display: block;
+      }
+
+      .summary-card strong {
+        font-size: 1.7rem;
+      }
+
+      .workspace {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .panel-head {
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
         gap: 1rem;
       }
 
-      .chip {
+      .badge {
         white-space: nowrap;
+        padding: 0.45rem 0.85rem;
         border-radius: 999px;
-        padding: 0.45rem 0.8rem;
-        background: rgba(31, 79, 145, 0.12);
-        color: #1d4f91;
-        font-size: 0.85rem;
+        background: rgba(70, 150, 215, 0.12);
+        color: #2f6897;
+        font-size: 0.84rem;
         font-weight: 700;
       }
 
-      form {
+      form,
+      .member-grid {
         margin-top: 1rem;
+      }
+
+      form,
+      .member-grid {
         display: grid;
         gap: 0.9rem;
       }
 
-      .row {
-        display: grid;
-        grid-template-columns: 1fr 180px;
-        gap: 0.9rem;
+      .field-row {
+        grid-template-columns: 1fr 170px;
       }
 
       label {
         display: grid;
-        gap: 0.4rem;
+        gap: 0.45rem;
         font-weight: 700;
       }
 
       input,
-      select,
       button {
         font: inherit;
       }
 
-      input,
-      select {
+      input {
         width: 100%;
-        border: 1px solid rgba(32, 48, 64, 0.12);
-        border-radius: 16px;
         padding: 0.9rem 1rem;
-        background: rgba(255, 255, 255, 0.95);
+        border-radius: 16px;
+        border: 1px solid rgba(25, 37, 52, 0.12);
+        background: rgba(255, 255, 255, 0.96);
       }
 
       button {
         border: none;
         border-radius: 999px;
         padding: 0.9rem 1.2rem;
-        background: #1d4f91;
+        background: #1f4e7f;
         color: #fff;
         cursor: pointer;
         transition: transform 160ms ease, opacity 160ms ease;
@@ -172,68 +179,60 @@
         transform: translateY(-1px);
       }
 
-      .task-list {
-        margin-top: 1rem;
-        display: grid;
-        gap: 0.85rem;
+      .member-grid {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 0;
       }
 
-      .task-item {
-        padding: 1rem;
+      .member-card {
         display: flex;
+        align-items: center;
         justify-content: space-between;
         gap: 1rem;
-        align-items: center;
       }
 
-      .task-item.done {
-        background: rgba(232, 245, 236, 0.9);
-      }
-
-      .task-copy strong,
-      .task-copy span {
+      .member-name,
+      .member-share {
         display: block;
       }
 
-      .task-copy span {
+      .member-share {
         margin-top: 0.25rem;
-        color: #6d7f90;
+        color: #617184;
       }
 
-      .task-actions {
+      .member-actions {
         display: flex;
         gap: 0.6rem;
       }
 
       .secondary {
-        background: rgba(32, 48, 64, 0.08);
-        color: #203040;
+        background: rgba(25, 37, 52, 0.08);
+        color: #192534;
       }
 
       .empty {
-        margin: 1rem 0 0;
+        margin-top: 1rem;
         padding: 1rem;
         border-radius: 18px;
-        background: rgba(32, 48, 64, 0.04);
+        background: rgba(25, 37, 52, 0.04);
       }
 
       @media (max-width: 780px) {
-        .stats,
-        .layout,
-        .row {
+        .hero-grid,
+        .workspace,
+        .summary-grid,
+        .field-row {
           grid-template-columns: 1fr;
         }
 
-        .task-item {
+        .member-card {
           flex-direction: column;
           align-items: stretch;
         }
 
-        .task-actions {
-          justify-content: stretch;
-        }
-
-        .task-actions button {
+        .member-actions button {
           flex: 1;
         }
       }
@@ -242,204 +241,205 @@
   <body>
     <main class="app">
       <section class="hero">
-        <p class="eyebrow">Inline HTML CSS JavaScript</p>
-        <h1>Daily planner with live task tracking.</h1>
-        <p class="hero-copy">
-          This practice project uses one HTML file only. You can add tasks,
-          choose a priority, mark items complete, and watch the summary update
-          instantly with JavaScript.
-        </p>
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Inline HTML CSS JavaScript</p>
+            <h1>Group budget splitter for trips and dinners.</h1>
+            <p>
+              This single-file practice project tracks people, total cost, and
+              how much each person should pay. You can add members, remove them,
+              and update the bill instantly with JavaScript.
+            </p>
+          </div>
 
-        <div class="stats">
-          <div class="stat">
-            <strong id="totalTasks">3</strong>
-            <span>Total tasks</span>
-          </div>
-          <div class="stat">
-            <strong id="doneTasks">1</strong>
-            <span>Completed</span>
-          </div>
-          <div class="stat">
-            <strong id="pendingTasks">2</strong>
-            <span>Pending</span>
+          <div class="summary-grid">
+            <article class="summary-card">
+              <strong id="memberCount">3</strong>
+              <span>Members</span>
+            </article>
+            <article class="summary-card">
+              <strong id="totalAmount">$120</strong>
+              <span>Total bill</span>
+            </article>
+            <article class="summary-card">
+              <strong id="shareAmount">$40.00</strong>
+              <span>Each pays</span>
+            </article>
           </div>
         </div>
       </section>
 
-      <section class="layout">
+      <section class="workspace">
         <article class="panel">
-          <div class="panel-top">
+          <div class="panel-head">
             <div>
-              <p class="eyebrow">Add Task</p>
-              <h2>Create a plan</h2>
+              <p class="eyebrow">Add Member</p>
+              <h2>Build the split</h2>
             </div>
-            <span class="chip">Form practice</span>
+            <span class="badge">Form logic</span>
           </div>
 
-          <form id="taskForm">
+          <p class="panel-copy">
+            Enter the total bill, then keep adding people to see the equal split
+            update live.
+          </p>
+
+          <form id="splitForm">
             <label>
-              Task title
-              <input id="taskTitle" type="text" placeholder="Study JavaScript arrays" />
+              Total amount
+              <input id="billInput" type="number" min="0" step="0.01" value="120" />
             </label>
 
-            <div class="row">
+            <div class="field-row">
               <label>
-                Priority
-                <select id="taskPriority">
-                  <option value="High">High</option>
-                  <option value="Medium">Medium</option>
-                  <option value="Low">Low</option>
-                </select>
+                Person name
+                <input id="nameInput" type="text" placeholder="Kabita" />
               </label>
 
               <label>
-                Time
-                <input id="taskTime" type="text" placeholder="7:00 PM" />
+                Note
+                <input id="noteInput" type="text" placeholder="Dinner" />
               </label>
             </div>
 
-            <button type="submit">Add task</button>
+            <button type="submit">Add member</button>
+            <p class="field-note">Tip: try adding family or friends to practice DOM rendering.</p>
           </form>
         </article>
 
         <article class="panel">
-          <div class="panel-top">
+          <div class="panel-head">
             <div>
-              <p class="eyebrow">Today</p>
-              <h2>Your task list</h2>
+              <p class="eyebrow">Members</p>
+              <h2>Who is joining?</h2>
             </div>
-            <span class="chip">DOM updates</span>
+            <span class="badge">Array updates</span>
           </div>
 
-          <div id="taskList" class="task-list"></div>
-          <p id="emptyState" class="empty" hidden>No tasks yet. Add one to get started.</p>
+          <ul id="memberList" class="member-grid"></ul>
+          <p id="emptyState" class="empty" hidden>No members yet. Add the first one.</p>
         </article>
       </section>
     </main>
 
     <script>
-      const tasks = [
-        { id: 1, title: 'Review HTML structure', priority: 'High', time: '9:00 AM', done: true },
-        { id: 2, title: 'Practice CSS layout', priority: 'Medium', time: '1:00 PM', done: false },
-        { id: 3, title: 'Build one JS function', priority: 'Low', time: '6:30 PM', done: false },
+      const members = [
+        { id: 1, name: 'Kabita', note: 'Dinner' },
+        { id: 2, name: 'Sita', note: 'Dessert' },
+        { id: 3, name: 'Ram', note: 'Drinks' },
       ]
 
-      const taskForm = document.getElementById('taskForm')
-      const taskTitle = document.getElementById('taskTitle')
-      const taskPriority = document.getElementById('taskPriority')
-      const taskTime = document.getElementById('taskTime')
-      const taskList = document.getElementById('taskList')
+      const splitForm = document.getElementById('splitForm')
+      const billInput = document.getElementById('billInput')
+      const nameInput = document.getElementById('nameInput')
+      const noteInput = document.getElementById('noteInput')
+      const memberList = document.getElementById('memberList')
       const emptyState = document.getElementById('emptyState')
-      const totalTasks = document.getElementById('totalTasks')
-      const doneTasks = document.getElementById('doneTasks')
-      const pendingTasks = document.getElementById('pendingTasks')
+      const memberCount = document.getElementById('memberCount')
+      const totalAmount = document.getElementById('totalAmount')
+      const shareAmount = document.getElementById('shareAmount')
 
-      function updateStats() {
-        const completed = tasks.filter((task) => task.done).length
-        totalTasks.textContent = tasks.length
-        doneTasks.textContent = completed
-        pendingTasks.textContent = tasks.length - completed
+      function getBillValue() {
+        return Number(billInput.value) || 0
       }
 
-      function toggleTask(taskId) {
-        const task = tasks.find((item) => item.id === taskId)
+      function calculateShare() {
+        if (members.length === 0) {
+          return 0
+        }
 
-        if (!task) {
+        return getBillValue() / members.length
+      }
+
+      function updateSummary() {
+        memberCount.textContent = members.length
+        totalAmount.textContent = '$' + getBillValue().toFixed(2).replace('.00', '')
+        shareAmount.textContent = '$' + calculateShare().toFixed(2)
+      }
+
+      function removeMember(memberId) {
+        const index = members.findIndex(function (member) {
+          return member.id === memberId
+        })
+
+        if (index === -1) {
           return
         }
 
-        task.done = !task.done
-        renderTasks()
+        members.splice(index, 1)
+        renderMembers()
       }
 
-      function deleteTask(taskId) {
-        const taskIndex = tasks.findIndex((item) => item.id === taskId)
+      function renderMembers() {
+        memberList.innerHTML = ''
 
-        if (taskIndex === -1) {
-          return
-        }
-
-        tasks.splice(taskIndex, 1)
-        renderTasks()
-      }
-
-      function renderTasks() {
-        taskList.innerHTML = ''
-
-        if (tasks.length === 0) {
+        if (members.length === 0) {
           emptyState.hidden = false
-          updateStats()
+          updateSummary()
           return
         }
 
         emptyState.hidden = true
 
-        tasks.forEach((task) => {
-          const item = document.createElement('article')
-          item.className = task.done ? 'task-item done' : 'task-item'
+        members.forEach(function (member) {
+          const item = document.createElement('li')
+          item.className = 'member-card'
 
           const copy = document.createElement('div')
-          copy.className = 'task-copy'
           copy.innerHTML =
-            '<strong>' +
-            task.title +
-            '</strong><span>' +
-            task.priority +
-            ' priority · ' +
-            task.time +
+            '<strong class="member-name">' +
+            member.name +
+            '</strong><span class="member-share">' +
+            member.note +
+            ' · owes $' +
+            calculateShare().toFixed(2) +
             '</span>'
 
           const actions = document.createElement('div')
-          actions.className = 'task-actions'
+          actions.className = 'member-actions'
 
-          const toggleButton = document.createElement('button')
-          toggleButton.type = 'button'
-          toggleButton.textContent = task.done ? 'Undo' : 'Done'
-          toggleButton.addEventListener('click', function () {
-            toggleTask(task.id)
+          const removeButton = document.createElement('button')
+          removeButton.type = 'button'
+          removeButton.className = 'secondary'
+          removeButton.textContent = 'Remove'
+          removeButton.addEventListener('click', function () {
+            removeMember(member.id)
           })
 
-          const deleteButton = document.createElement('button')
-          deleteButton.type = 'button'
-          deleteButton.className = 'secondary'
-          deleteButton.textContent = 'Delete'
-          deleteButton.addEventListener('click', function () {
-            deleteTask(task.id)
-          })
-
-          actions.append(toggleButton, deleteButton)
+          actions.appendChild(removeButton)
           item.append(copy, actions)
-          taskList.append(item)
+          memberList.appendChild(item)
         })
 
-        updateStats()
+        updateSummary()
       }
 
-      taskForm.addEventListener('submit', function (event) {
+      splitForm.addEventListener('submit', function (event) {
         event.preventDefault()
 
-        const title = taskTitle.value.trim()
-        const priority = taskPriority.value
-        const time = taskTime.value.trim() || 'Any time'
+        const name = nameInput.value.trim()
+        const note = noteInput.value.trim() || 'General'
 
-        if (!title) {
+        if (!name) {
           return
         }
 
-        tasks.unshift({
+        members.push({
           id: Date.now(),
-          title: title,
-          priority: priority,
-          time: time,
-          done: false,
+          name: name,
+          note: note,
         })
 
-        taskForm.reset()
-        taskPriority.value = 'High'
-        renderTasks()
+        nameInput.value = ''
+        noteInput.value = ''
+        renderMembers()
       })
 
-      renderTasks()
+      billInput.addEventListener('input', function () {
+        renderMembers()
+      })
+
+      renderMembers()
     </script>
   </body>
 </html>

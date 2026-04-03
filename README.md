@@ -1,3 +1,3 @@
-# Practice 22
+# Practice 23
 
-Single-file daily planner built with inline HTML, CSS, and JavaScript.
+Single-file budget splitter built with inline HTML, CSS, and JavaScript.
